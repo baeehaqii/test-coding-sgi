@@ -37,6 +37,8 @@ Model `Invoice` memiliki relasi `customer()` dan `items()`. Kolom `due_date` di-
 
 Buka tab Pull requests, lalu review file yang ada di PR tersebut. Waktu pengerjaan 45 menit.
 
+Selama mengerjakan, Anda **tidak boleh menggunakan AI** dalam bentuk apa pun, termasuk ChatGPT, Claude, Gemini, GitHub Copilot, dan fitur AI di editor. Kami ingin menilai pemahaman Anda sendiri.
+
 Untuk setiap masalah yang Anda temukan, tuliskan:
 
 - letaknya (nama method atau nomor baris),
