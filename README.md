@@ -23,6 +23,17 @@ Beberapa hal tentang aplikasinya:
 - Data customer dipakai bersama oleh semua sales.
 - Setiap invoice baru harus terkirim ke sistem akuntansi (alamatnya di `config('services.accounting.url')`). Kolom `synced_at` diisi kalau pengiriman berhasil.
 
+Daftar route-nya, semua berada di dalam middleware `auth:sanctum`:
+
+| Method | URL | Method di controller |
+|---|---|---|
+| GET | `/invoices/daily-summary` | `dailySummary` |
+| GET | `/invoices` | `index` |
+| POST | `/invoices` | `store` |
+| GET | `/invoices/{invoice}` | `show` |
+| PUT | `/invoices/{invoice}` | `update` |
+| DELETE | `/invoices/{invoice}` | `destroy` |
+
 Struktur tabelnya seperti ini:
 
 | Tabel | Kolom |
