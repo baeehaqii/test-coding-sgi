@@ -50,4 +50,8 @@ Urutkan dari yang paling serius. Temuannya tidak harus banyak, yang penting alas
 
 Kirim jawaban dalam bentuk dokumen kepada pewawancara. Mohon tidak berkomentar langsung di Pull Request, karena komentarnya bisa terlihat oleh kandidat lain.
 
+## Tahap wawancara
+
+Pada sesi wawancara, Anda akan diminta memperbaiki salah satu masalah di kode tersebut secara langsung sambil menjelaskan alasannya. Larangan memakai AI tetap berlaku.
+
 Selamat mengerjakan.
