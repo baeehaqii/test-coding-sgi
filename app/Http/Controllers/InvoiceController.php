@@ -7,22 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
-/**
- * API invoice untuk tim sales.
- *
- * Route (semua di dalam middleware auth:sanctum):
- *   GET    /invoices/daily-summary  dailySummary
- *   GET    /invoices                index
- *   POST   /invoices                store
- *   GET    /invoices/{invoice}      show
- *   PUT    /invoices/{invoice}      update
- *   DELETE /invoices/{invoice}      destroy
- */
 class InvoiceController extends Controller
 {
-    /**
-     * Daftar invoice milik user yang sedang login.
-     */
     public function index(Request $request)
     {
         $invoices = Invoice::where('user_id', $request->user()->id)
@@ -40,9 +26,6 @@ class InvoiceController extends Controller
         return response()->json($invoices->setCollection($rows));
     }
 
-    /**
-     * Buat invoice beserta item-nya, lalu kirim ke sistem akuntansi.
-     */
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -79,9 +62,6 @@ class InvoiceController extends Controller
         return response()->json($invoice->load('items'), 201);
     }
 
-    /**
-     * Detail satu invoice.
-     */
     public function show(Request $request, Invoice $invoice)
     {
         abort_unless($invoice->user_id === $request->user()->id, 403);
@@ -89,9 +69,6 @@ class InvoiceController extends Controller
         return response()->json($invoice->load('customer', 'items'));
     }
 
-    /**
-     * Ubah data header invoice.
-     */
     public function update(Request $request, Invoice $invoice)
     {
         $data = $request->validate([
@@ -105,9 +82,6 @@ class InvoiceController extends Controller
         return response()->json($invoice);
     }
 
-    /**
-     * Hapus invoice.
-     */
     public function destroy(Invoice $invoice)
     {
         $invoice->delete();
@@ -115,9 +89,6 @@ class InvoiceController extends Controller
         return response()->noContent();
     }
 
-    /**
-     * Ringkasan invoice yang dibuat pada satu tanggal (default: hari ini).
-     */
     public function dailySummary(Request $request)
     {
         $request->validate(['date' => ['nullable', 'date_format:Y-m-d']]);
