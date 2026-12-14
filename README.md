@@ -1,37 +1,51 @@
 # test-coding-sgi
 
-## Tes Code Review (45 menit)
+## Pendahuluan
 
-Sebuah Pull Request hasil generate AI, **feat: API invoice**, akan di-merge ke production.
-Anda adalah reviewer-nya.
+Halo, terima kasih sudah meluangkan waktu untuk mengikuti proses seleksi ini.
 
-Buka tab **Pull requests**, review satu file di PR tersebut, lalu untuk setiap masalah yang Anda temukan tulis:
+Di tes ini Anda tidak diminta membuat aplikasi dari nol. Dalam pekerjaan sehari-hari, programmer juga banyak membaca dan memeriksa kode yang sudah ada, termasuk kode yang dibuat dengan bantuan AI. Bagian itulah yang ingin kami lihat.
 
-1. **Lokasi**: nama method / baris.
-2. **Skenario gagal**: input atau kondisi konkret, dan apa akibatnya.
-3. **Tingkat keparahan**: blocker / penting / minor.
-4. **Perbaikan**: potongan kode, bukan hanya saran umum.
+## Tujuan
 
-Urutkan dari yang paling parah. Lebih baik sedikit temuan yang tepat daripada daftar panjang yang spekulatif.
+Kami ingin mengetahui cara Anda memeriksa kode sebelum dipakai di production: apa yang Anda perhatikan, bagaimana Anda menilai dampaknya, dan bagaimana Anda memperbaikinya.
 
-> Kirim jawaban sebagai dokumen ke pewawancara. **Jangan berkomentar di PR**, karena komentar terlihat oleh kandidat lain.
+## Konteks
 
-## Konteks aplikasi
+Tim sales membutuhkan API untuk mengelola invoice. Kodenya dibuat dengan bantuan AI dan sudah diajukan sebagai Pull Request berjudul "feat: API invoice". Sebelum di-merge, Pull Request tersebut perlu direview, dan Anda yang diminta melakukannya.
 
-- Laravel 12, REST API, autentikasi Sanctum, MySQL.
-- `config/app.php`: `timezone = UTC`.
-- Semua pengguna ada di Indonesia. Tanggal bisnis (laporan, jatuh tempo) mengikuti **WIB (Asia/Jakarta)**.
-- Nilai uang disimpan sebagai **rupiah bulat** (integer). PPN 11%.
-- Seorang sales **hanya boleh melihat dan mengubah invoice miliknya sendiri**.
-- Data customer adalah master data yang dipakai bersama semua sales.
-- Setiap invoice baru **harus** sampai ke sistem akuntansi. `synced_at` menandai pengiriman yang berhasil. URL-nya di `config('services.accounting.url')`.
+Beberapa hal tentang aplikasinya:
 
-### Skema
+- Dibuat dengan Laravel 12 sebagai REST API, memakai Sanctum dan MySQL.
+- `timezone` di `config/app.php` diset `UTC`. Semua pengguna berada di Indonesia, jadi laporan dan jatuh tempo mengikuti WIB.
+- Nilai uang disimpan dalam rupiah tanpa desimal, dengan PPN 11%.
+- Seorang sales hanya boleh melihat dan mengubah invoice miliknya sendiri.
+- Data customer dipakai bersama oleh semua sales.
+- Setiap invoice baru harus terkirim ke sistem akuntansi (alamatnya di `config('services.accounting.url')`). Kolom `synced_at` diisi kalau pengiriman berhasil.
+
+Struktur tabelnya seperti ini:
 
 | Tabel | Kolom |
 |---|---|
 | `customers` | `id`, `name` |
 | `invoices` | `id`, `user_id`, `customer_id`, `due_date`, `notes`, `subtotal`, `tax`, `total`, `synced_at`, `created_at`, `updated_at` |
-| `invoice_items` | `id`, `invoice_id` (FK, cascade on delete), `description`, `qty`, `price`, `created_at`, `updated_at` |
+| `invoice_items` | `id`, `invoice_id` (foreign key, cascade on delete), `description`, `qty`, `price`, `created_at`, `updated_at` |
 
-Model `Invoice` punya relasi `customer()` (belongsTo) dan `items()` (hasMany), cast `due_date => date`, `synced_at => datetime`.
+Model `Invoice` memiliki relasi `customer()` dan `items()`. Kolom `due_date` di-cast ke `date`, `synced_at` ke `datetime`.
+
+## Tugas
+
+Buka tab Pull requests, lalu review file yang ada di PR tersebut. Waktu pengerjaan 45 menit.
+
+Untuk setiap masalah yang Anda temukan, tuliskan:
+
+- letaknya (nama method atau nomor baris),
+- kapan masalah itu muncul dan apa akibatnya,
+- seberapa serius (blocker, penting, atau minor),
+- cara memperbaikinya, disertai contoh kode.
+
+Urutkan dari yang paling serius. Temuannya tidak harus banyak, yang penting alasannya jelas.
+
+Kirim jawaban dalam bentuk dokumen kepada pewawancara. Mohon tidak berkomentar langsung di Pull Request, karena komentarnya bisa terlihat oleh kandidat lain.
+
+Selamat mengerjakan.
